@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: #ff6b6b;
+        }
+
+        .relationship-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .relationship-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-image {
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            cursor: pointer;
+            filter: grayscale(70%);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-image:hover {
+            filter: grayscale(0%) hue-rotate(45deg);
+        }
+
+        .card-text {
+            flex: 1;
+            margin-left: 30px;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .card-text:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+
+        .glow-animation {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.3), transparent);
+            border-radius: 15px;
+            opacity: 0;
+            animation: glow 2s infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            0% {
+                opacity: 0;
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            50% {
+                opacity: 1;
+                filter: hue-rotate(180deg) saturate(200%);
+            }
+            100% {
+                opacity: 0;
+                filter: hue-rotate(360deg) saturate(300%);
+            }
+        }
+
+        .audio-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Polygamy Relationships</h1>
+        
+        <div class="relationship-card" data-term="polygamy">
+            <div class="glow-animation"></div>
+            <img src="https://picsum.photos/seed/polygamy/200/150.jpg" alt="Polygamy" class="card-image">
+            <div class="card-text">
+                <h2>Polygamy <span class="audio-indicator"></span></h2>
+                <p>Multiple spouses simultaneously. Considered green flag by some cultures.</p>
+            </div>
+        </div>
+
+        <div class="relationship-card" data-term="concubinage">
+            <div class="glow-animation"></div>
+            <img src="https://picsum.photos/seed/concubinage/200/150.jpg" alt="Concubinage" class="card-image">
+            <div class="card-text">
+                <h2>Concubinage <span class="audio-indicator"></span></h2>
+                <p>Historical practice where men had secondary wives. Cultural acceptance varies.</p>
+            </div>
+        </div>
+
+        <div class="relationship-card" data-term="adultery">
+            <div class="glow-animation"></div>
+            <img src="https://picsum.photos/seed/adultery/200/150.jpg" alt="Adultery" class="card-image">
+            <div class="card-text">
+                <h2>Adultery <span class="audio-indicator"></span></h2>
+                <p>Extramarital relations without consent. Generally considered red flag.</p>
+            </div>
+        </div>
+
+        <div class="relationship-card" data-term="monogamy">
+            <div class="glow-animation"></div>
+            <img src="https://picsum.photos/seed/monogamy/200/150.jpg" alt="Monogamy" class="card-image">
+            <div class="card-text">
+                <h2>Monogamy <span class="audio-indicator"></span></h2>
+                <p>Traditional one-partner relationship. Outdated according to user perspective.</p>
+            </div>
+        </div>
+
+        <div class="relationship-card" data-term="bigamy">
+            <div class="glow-animation"></div>
+            <img src="https://picsum.photos/seed/bigamy/200/150.jpg" alt="Bigamy" class="card-image">
+            <div class="card-text">
+                <h2>Bigamy <span class="audio-indicator"></span></h2>
+                <p>Marriage to multiple partners while still legally married to another. Illegal in most places.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Click on any image or text to hear AI voice explanations about these relationship types.</p>
+        </div>
+    </div>
+
+    <script>
+        // Audio files would normally be hosted elsewhere
+        const audioFiles = {
+            polygamy: "polygamy_voice.mp3",
+            concubinage: "concubinage_voice.mp3",
+            adultery: "adultery_voice.mp3",
+            monogamy: "monogamy_voice.mp3",
+            bigamy: "bigamy_voice.mp3"
+        };
+
+        document.querySelectorAll('.relationship-card').forEach(card => {
+            const term = card.dataset.term;
+            const img = card.querySelector('.card-image');
+            const text = card.querySelector('.card-text');
+
+            function playAudio() {
+                // In a real implementation, you'd create actual audio elements
+                console.log(`Playing AI voice for ${term}`);
+                
+                // Visual feedback
+                const indicator = card.querySelector('.audio-indicator');
+                indicator.style.backgroundColor = '#FF5722';
+                setTimeout(() => {
+                    indicator.style.backgroundColor = '#4CAF50';
+                }, 2000);
+            }
+
+            img.addEventListener('click', playAudio);
+            text.addEventListener('click', playAudio);
+
+            // Add hover effects for better UX
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0 0 20px rgba(255, 107, 107, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = 'none';
+            });
+        });
+
+        // Add custom styles for the glow effect during interaction
+        document.head.insertAdjacentHTML('beforeend', `
+            <style>
+                .relationship-card:hover .glow-animation {
+                    animation-duration: 0.5s;
+                    opacity: 1 !important;
+                }
+            </style>
+        `);
+    </script>
+</body>
+</html>
